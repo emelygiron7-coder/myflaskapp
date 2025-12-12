@@ -1,0 +1,14 @@
+{% extends "base_sparkle.html" %}
+
+{% block title %}View Post{% endblock %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+
+<p><strong>Topic:</strong> {{ post.topic }}</p>
+<p><strong>Posted at:</strong> {{ post.timestamp }}</p>
+
+<p>{{ post.content }}</p>
+
+<p><a href="/" style="color:#cc5d8f;">⬅ Back to Dashboard</a></p>
+{% endblock %}

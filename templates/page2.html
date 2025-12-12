@@ -1,0 +1,47 @@
+{% extends "base_sparkle.html" %}
+
+{% block extra_style %}
+<style>
+    .box {
+        width: 85% !important;
+        max-width: 1000px !important;
+    }
+</style>
+{% endblock %}
+
+{% block title %}CSV Data{% endblock %}
+
+{% block content %}
+<h1 style="text-align:center;">Most Used Beauty Products</h1>
+
+<div style="width:100%; display:flex; justify-content:center;">
+
+<table cellpadding="10" cellspacing="0" 
+       style="background:white; border-radius:12px;
+              box-shadow:0 0 10px rgba(0,0,0,0.15);
+              width:90%; max-width:900px; text-align:left;">
+    
+    {% for row in rows %}
+        {% if loop.first %}
+        <tr style="background:#f7cfe2; color:#cc5d8f; font-weight:bold;">
+            {% for cell in row %}
+            <th>{{ cell }}</th>
+            {% endfor %}
+        </tr>
+        {% else %}
+        <tr style="border-bottom:1px solid #eee;">
+            {% for cell in row %}
+            <td>{{ cell }}</td>
+            {% endfor %}
+        </tr>
+        {% endif %}
+    {% endfor %}
+</table>
+
+</div>
+
+<p style="text-align:center; margin-top:10px; color:#777;">
+    Showing first 5 results only.
+</p>
+
+{% endblock %}
